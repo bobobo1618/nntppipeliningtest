@@ -1,0 +1,17 @@
+[package]
+name = "nntppipebench"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "io-util", "sync"] }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+bytes = "1"
+memchr = "2"
+quick-xml = "0.31"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = "z"  # or 3 (speed)
